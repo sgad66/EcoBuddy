@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>植语 · ECOBUDDY — 高安迪 桌面微生态精密观测台</title>
+  <link rel="stylesheet" href="/style.css?v=20261207e" />
+</head>
+<body>
+  <div class="instrument-shell">
+    <!-- ==================== 顶部精密仪器主标与标本索引页签 ==================== -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <!-- 姓名标识 #1：品牌印章主标 -->
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+              <rect x="1.5" y="1.5" width="37" height="37" rx="6" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 31V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M20 20C13.5 19.5 10.5 15 11.5 10C16.8 9.8 20.5 13.5 20 20Z" fill="#3E6B48" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M20 23.5C26.5 23 29.5 18.2 28.5 13C23.2 12.8 19.5 16.8 20 23.5Z" fill="#C85A32" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="31" cy="9" r="2" fill="#B8862D"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-row">
+              <span class="brand-name">植语 · ECOBUDDY</span>
+              <span class="author-seal">高安迪 制</span>
+            </div>
+            <div class="brand-sub">DESKTOP MICRO-ECOLOGY INSTRUMENT // 2025215112 · 2025213502</div>
+          </div>
+        </div>
+
+        <!-- 实时链路物理指示灯排 -->
+        <div class="led-bus">
+          <div class="led-pill" id="camStatusPill">
+            <span class="led-bulb green"></span>
+            <span class="led-txt">OPTICAL RTSP 连接中</span>
+          </div>
+          <div class="led-pill" id="sensorStatusPill">
+            <span class="led-bulb amber"></span>
+            <span class="led-txt">RS-WS-ETH-6 // 10089553</span>
+          </div>
+        </div>
+
+        <!-- 右侧特色操作区：性格旋钮 + 铜章压印核心快门按钮 + 夜览拨片 -->
+        <div class="masthead-actions">
+          <div class="persona-deck" id="personaSwitch" role="group" aria-label="人格切换">
+            <button class="seg-btn active" data-persona="cute">软萌语态</button>
+            <button class="seg-btn" data-persona="tsundere">傲娇管家</button>
+            <button class="seg-btn" data-persona="scholar">博物志</button>
+          </div>
+
+          <!-- 姓名标识 #2：特色斜切铜章压印式核心按钮 -->
+          <button class="stamp-cta" id="btnDiagnoseNow">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="10" cy="10" r="7.5"/>
+              <circle cx="10" cy="10" r="2.6"/>
+              <path d="M10 2.5V5M10 15V17.5M2.5 10H5M15 10H17.5"/>
+            </svg>
+            <span>高安迪 · 视觉体检</span>
+          </button>
+
+          <button class="mech-mini-btn" id="btnThemeToggle" title="切换白昼标本纸 / 暗室观测台">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M15.5 12.2A6.5 6.5 0 0 1 7.8 4.5a6.5 6.5 0 1 0 7.7 7.7Z"/>
+            </svg>
+            <span id="themeLabel">暗室</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二行：博物标本档案页签导航 + 黄铜物种铭牌选择器 -->
+      <div class="masthead-deck">
+        <!-- 姓名标识 #3：主档案页签 -->
+        <nav class="folder-tabs" aria-label="主功能导航">
+          <button class="folder-tab active" data-tab="overview">
+            <span class="tab-code">01</span>
+            <span class="tab-name">高安迪 · 生态观测台</span>
+          </button>
+          <button class="folder-tab" data-tab="timelapse">
+            <span class="tab-code">02</span>
+            <span class="tab-name">延时暗房</span>
+            <span class="tab-counter" id="navFrameCount">00</span>
+          </button>
+          <button class="folder-tab" data-tab="reports">
+            <span class="tab-code">03</span>
+            <span class="tab-name">生长手账周报</span>
+          </button>
+          <button class="folder-tab" data-tab="devices">
+            <span class="tab-code">04</span>
+            <span class="tab-name">硬件链路与VLM</span>
+          </button>
+        </nav>
+
+        <!-- 黄铜铭牌式物种切换排（内置 + 自定义植物/小动物） -->
+        <div class="specimen-rail" id="speciesGrid">
+          <span class="rail-tag">SPECIMEN</span>
+          <div class="specimen-list" id="speciesListWrap">
+            <button class="plaque-btn active" data-species="pothos">
+              <span class="plaque-idx">A1</span>
+              <span class="plaque-title">绿萝 · 小绿</span>
+            </button>
+            <button class="plaque-btn" data-species="monstera">
+              <span class="plaque-idx">A2</span>
+              <span class="plaque-title">龟背竹 · 龟宝</span>
+            </button>
+            <button class="plaque-btn" data-species="gecko">
+              <span class="plaque-idx">B1</span>
+              <span class="plaque-title">守宫 · 斑斑</span>
+            </button>
+            <button class="plaque-btn" data-species="treefrog">
+              <span class="plaque-idx">B2</span>
+              <span class="plaque-title">树蛙 · 叮咚</span>
+            </button>
+          </div>
+          <button class="plaque-add-btn" id="btnAddSpecies" type="button" title="添加自定义植物或小动物">
+            <span>+ 添加</span>
+          </button>
+          <button class="plaque-del-btn" id="btnDeleteSpecies" type="button" title="删除当前选中的观测标本">
+            <span>− 删除</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 01：高安迪 · 生态观测台 (Overview)                              -->
+    <!-- ================================================================== -->
+    <main class="tab-panel active" id="tab-overview">
+      <!-- 主舞台：左 博物伴侣与机械养护琴键台 | 右 光学取景器与视觉诊断 -->
+      <section class="console-hero">
+        <!-- 左侧：拟人化博物手绘伴侣 + 别针手账对话便签 + 实体机械拨键台 -->
+        <article class="panel companion-panel" id="companionCard" data-mood="calm">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">SPECIMEN LOG // 高安迪专属</span>
+              <h2 class="panel-title" id="speciesHeading">绿萝 · 小绿 <em id="speciesLatin">Epipremnum aureum</em></h2>
+            </div>
+            <div class="mood-stamp" id="moodPill">状态评估中</div>
+          </div>
+
+          <!-- 博物插画 + 夹纸式第一人称手账气泡 -->
+          <div class="specimen-stage">
+            <div class="mist-fx" id="mistFx" aria-hidden="true"></div>
+            <div class="sun-fx" id="sunFx" aria-hidden="true"></div>
+
+            <div class="illustration-frame">
+              <div class="frame-corner tl"></div>
+              <div class="frame-corner br"></div>
+              <div class="mascot-wrap" id="mascotWrap"></div>
+              <div class="plate-caption" id="plateCaption">FIG. A1 — FOLIAGE</div>
+            </div>
+
+            <!-- 铜夹固定式第一人称手账纸笺 -->
+            <div class="field-note" id="speechBubble">
+              <div class="note-clip" aria-hidden="true"></div>
+              <div class="note-head">
+                <span class="note-speaker" id="bubbleSpeaker">绿萝 · 小绿 寄语</span>
+                <span class="note-engine" id="bubbleEngine">CV + VPD</span>
+              </div>
+              <p class="note-body" id="bubbleText">正在接入海康光学通道与建大仁科微气候数据，稍候向高安迪汇报今日生态体征。</p>
+              <div class="note-foot">
+                <span class="mono-sm" id="bubbleTime">--:--:--</span>
+                <span class="note-vtag" id="bubbleVisualTag">诊断初始化</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 与微生态伙伴手写信条式对话栏 -->
+          <form class="dialogue-bar" id="chatForm">
+            <span class="prompt-arrow">&gt;_</span>
+            <input
+              type="text"
+              id="chatInput"
+              class="dialogue-input"
+              placeholder="向它发问（例如：你现在口渴吗？光照够不够？做个自检）"
+              autocomplete="off"
+            />
+            <button type="submit" class="ink-submit-btn">递出纸条</button>
+          </form>
+
+          <!-- 特色亮点：实体机械琴键式微生态养护控制器 (SW-01 ~ SW-05) -->
+          <div class="actuator-console">
+            <div class="console-caption">
+              <span>TACTILE ACTUATOR DECK · 实体微生态调控拨键</span>
+              <span class="mono-sm">PRESS TO ENGAGE</span>
+            </div>
+            <div class="keycap-row">
+              <button class="keycap-btn mist" data-care="mist">
+                <div class="kc-top">
+                  <span class="kc-code">SW-01</span>
+                  <span class="kc-led" id="ledMist"></span>
+                </div>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3.5C12 3.5 6.5 10.2 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 10.2 12 3.5 12 3.5Z"/>
+                  <path d="M9.8 15.2a2.2 2.2 0 0 0 2.2 2.2" stroke-linecap="round"/>
+                </svg>
+                <span class="kc-name">喷雾补湿</span>
+              </button>
+
+              <button class="keycap-btn light" data-care="light" id="btnCareLight">
+                <div class="kc-top">
+                  <span class="kc-code">SW-02</span>
+                  <span class="kc-led"></span>
+                </div>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2.5V5M12 19V21.5M4.5 12H2M22 12H19.5M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke-linecap="round"/>
+                </svg>
+                <span class="kc-name">补光 / UVB</span>
+              </button>
+
+              <button class="keycap-btn fan" data-care="fan" id="btnCareFan">
+                <div class="kc-top">
+                  <span class="kc-code">SW-03</span>
+                  <span class="kc-led"></span>
+                </div>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3.5 9.5h11a2.5 2.5 0 1 0-2.5-2.5M3.5 14.5h14a2.5 2.5 0 1 1-2.5 2.5M3.5 12h7.5" stroke-linecap="round"/>
+                </svg>
+                <span class="kc-name">新风换气</span>
+              </button>
+
+              <button class="keycap-btn heat" data-care="heat" id="btnCareHeat">
+                <div class="kc-top">
+                  <span class="kc-code">SW-04</span>
+                  <span class="kc-led"></span>
+                </div>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3v12.5M9.5 15.5a2.5 2.5 0 1 0 5 0V6.5a2.5 2.5 0 1 0-5 0v9Z"/>
+                  <circle cx="12" cy="16.5" r="1.5" fill="currentColor"/>
+                </svg>
+                <span class="kc-name">恒温加热</span>
+              </button>
+
+              <button class="keycap-btn auto" data-care="auto_balance">
+                <div class="kc-top">
+                  <span class="kc-code">AUTO</span>
+                  <span class="kc-led on-static"></span>
+                </div>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="kc-name">智能平衡</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 右侧：徕卡取景器风格海康光学监视器（姓名标识 #4） -->
+        <article class="panel viewfinder-panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">OPTICAL FEED // CH-01 · 192.168.1.64</span>
+              <h2 class="panel-title">海康光学取景与 CV 诊断 · 高安迪 (2025213502)</h2>
+            </div>
+            <div class="vf-controls">
+              <button class="vf-toggle active" id="btnToggleCV">CV 框线</button>
+              <button class="vf-toggle" id="btnToggleStream">子码流</button>
+              <button class="shutter-btn" id="btnQuickSnap" title="快门抽取当前水印帧">
+                <span class="shutter-ring"></span>
+                <span>快门抽帧</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewfinder-screen">
+            <img id="liveVideo" src="/api/video_feed" alt="海康威视实时光学视频流" />
+            <!-- 取景器四角精密十字瞄准刻度 -->
+            <span class="vf-mark tl"></span>
+            <span class="vf-mark tr"></span>
+            <span class="vf-mark bl"></span>
+            <span class="vf-mark br"></span>
+            <div class="vf-telemetry-tag">
+              <span id="videoFps">-- FPS</span>
+              <span id="videoRes">640×360</span>
+            </div>
+          </div>
+
+          <!-- 4 通道光学诊断微读数格 -->
+          <div class="optical-readouts">
+            <div class="opt-cell">
+              <span class="opt-lbl" id="cvLbl1">叶绿素绿意度</span>
+              <strong class="opt-val" id="cvVal1">--%</strong>
+            </div>
+            <div class="opt-cell">
+              <span class="opt-lbl" id="cvLbl2">叶缘黄化占比</span>
+              <strong class="opt-val" id="cvVal2">--%</strong>
+            </div>
+            <div class="opt-cell">
+              <span class="opt-lbl" id="cvLbl3">叶片挺拔评分</span>
+              <strong class="opt-val" id="cvVal3">--</strong>
+            </div>
+            <div class="opt-cell">
+              <span class="opt-lbl">环境光照估算</span>
+              <strong class="opt-val" id="cvVal4">-- Lux</strong>
+            </div>
+          </div>
+
+          <!-- 实验室级微气候工况模拟测试排 -->
+          <div class="rig-strip">
+            <span class="rig-label">工况测试台</span>
+            <div class="rig-btns">
+              <button class="rig-btn dry" data-scenario="dry_alert"><em>01</em> 干燥 22%RH</button>
+              <button class="rig-btn hot" data-scenario="heat_alert"><em>02</em> 高温 32℃</button>
+              <button class="rig-btn cold" data-scenario="cold_alert"><em>03</em> 低温 15℃</button>
+              <button class="rig-btn ok" data-scenario="ideal_eco"><em>04</em> 黄金微气候</button>
+              <button class="rig-btn base" data-scenario="renke_baseline" id="btnScenarioBase"><em>05</em> 仁科实时/基线</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 中部：一体化物理仪器读数带（指针仪表 + 温度计 + 湿度VPD + 养护处方签） -->
+      <section class="panel telemetry-band">
+        <!-- 1) 指针式半圆黄铜适宜度表盘 -->
+        <div class="band-cell dial-cell">
+          <div class="dial-gauge">
+            <svg viewBox="0 0 180 106" class="analog-dial-svg">
+              <path d="M 20 92 A 70 70 0 0 1 160 92" fill="none" stroke="var(--line-soft)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 20 92 A 70 70 0 0 1 160 92" fill="none" stroke="#3E6B48" stroke-width="11" stroke-linecap="round" id="scoreArcFg" stroke-dasharray="220" stroke-dashoffset="60"/>
+              <!-- 刻度线 -->
+              <g stroke="var(--ink-muted)" stroke-width="1.2" opacity="0.55">
+                <line x1="20" y1="92" x2="29" y2="92"/>
+                <line x1="33" y1="49" x2="40" y2="55"/>
+                <line x1="90" y1="22" x2="90" y2="31"/>
+                <line x1="147" y1="49" x2="140" y2="55"/>
+                <line x1="160" y1="92" x2="151" y2="92"/>
+              </g>
+              <!-- 旋转物理指针 -->
+              <g id="dialNeedle" transform="rotate(0 90 92)" style="transition: transform 0.6s cubic-bezier(.22,1,.36,1);">
+                <line x1="90" y1="92" x2="90" y2="32" stroke="#C85A32" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="90" cy="92" r="5.5" fill="var(--ink)"/>
+                <circle cx="90" cy="92" r="2.2" fill="#FAF8F4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="dial-copy">
+            <span class="band-kicker">ECO INDEX · 综合适宜度</span>
+            <div class="dial-score-line">
+              <strong id="kpiScore">--</strong><span>/ 100</span>
+            </div>
+            <div class="dial-grade" id="kpiGrade">评估中</div>
+            <div class="dial-sub" id="kpiVisualState">视觉状态：--</div>
+          </div>
+        </div>
+
+        <!-- 2) 温度标尺 -->
+        <div class="band-cell">
+          <div class="band-top">
+            <span class="band-kicker">TEMP · 实时温度</span>
+            <span class="mono-pill" id="kpiDewPoint">露点 --℃</span>
+          </div>
+          <div class="band-num-row">
+            <strong class="band-big terra" id="kpiTemp">--</strong>
+            <span class="band-unit">°C</span>
+          </div>
+          <div class="ruler-wrap">
+            <div class="ruler-track">
+              <div class="ruler-safe" id="tempIdealBand"></div>
+              <div class="ruler-pin terra" id="tempThumb"></div>
+            </div>
+            <div class="ruler-foot">
+              <span id="tempRangeText">适宜 18~28℃</span>
+              <span>10° — 40°C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3) 湿度 & VPD 标尺 -->
+        <div class="band-cell">
+          <div class="band-top">
+            <span class="band-kicker">HUMIDITY · 相对湿度</span>
+            <span class="mono-pill cobalt" id="kpiVpd">VPD -- kPa</span>
+          </div>
+          <div class="band-num-row">
+            <strong class="band-big cobalt" id="kpiHum">--</strong>
+            <span class="band-unit">%RH</span>
+          </div>
+          <div class="ruler-wrap">
+            <div class="ruler-track">
+              <div class="ruler-safe cobalt" id="humIdealBand"></div>
+              <div class="ruler-pin cobalt" id="humThumb"></div>
+            </div>
+            <div class="ruler-foot">
+              <span id="humRangeText">适宜 45~75%RH</span>
+              <span class="ellip" id="kpiDataSource">仁科基线</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4) 养护处方签 -->
+        <div class="band-cell rx-cell">
+          <div class="band-top">
+            <span class="band-kicker">CARE PRESCRIPTION · 养护处方</span>
+            <span class="rx-badge">Rx</span>
+          </div>
+          <div class="advice-list" id="adviceList">
+            <div class="rx-item">正在分析温湿度与视觉体征...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部：绘图纸风格双轴记录仪曲线（姓名标识 #5） -->
+      <section class="panel recorder-panel">
+        <div class="panel-bar">
+          <div class="bar-left">
+            <span class="serial-tag">STRIP-CHART RECORDER // REALTIME TELEMETRY</span>
+            <h2 class="panel-title">微气候温湿度、VPD 与生态适宜度记录仪 · 高安迪</h2>
+          </div>
+          <div class="chart-legend">
+            <span class="lg"><i class="sw terra"></i>温度 (°C)</span>
+            <span class="lg"><i class="sw cobalt"></i>相对湿度 (%RH)</span>
+            <span class="lg"><i class="sw moss"></i>生态适宜度 (分)</span>
+            <span class="lg"><i class="sw band"></i>物种黄金湿度域</span>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="ecoChart"></canvas>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- TAB 02：延时暗房 (Timelapse Studio)                                -->
+    <!-- ================================================================== -->
+    <main class="tab-panel" id="tab-timelapse">
+      <section class="panel toolbar-panel">
+        <div>
+          <span class="serial-tag">DARKROOM STUDIO // TIMELAPSE SYNTHESIS</span>
+          <h2 class="panel-title">定时水印抽帧与生长变化延时暗房 · 高安迪 (2025213502)</h2>
+        </div>
+        <div class="toolbar-controls">
+          <label class="switch-check">
+            <input type="checkbox" id="chkAutoCapture" checked />
+            <span>定时自动抽帧</span>
+          </label>
+          <select id="selCaptureInterval" class="field-select">
+            <option value="5">间隔 5s（快拍演示）</option>
+            <option value="12" selected>间隔 12s（标准）</option>
+            <option value="30">间隔 30s</option>
+            <option value="60">间隔 60s</option>
+          </select>
+          <select id="selGifFps" class="field-select">
+            <option value="2">2 FPS</option>
+            <option value="3" selected>3 FPS（推荐）</option>
+            <option value="5">5 FPS</option>
+            <option value="8">8 FPS</option>
+          </select>
+          <button class="mech-btn" id="btnManualCapture">立即水印抽帧</button>
+          <button class="stamp-cta" id="btnSynthGif">一键合成生长 GIF</button>
+        </div>
+      </section>
+
+      <section class="two-col-studio">
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">PROJECTOR // GIF PLAYBACK</span>
+              <h3 class="panel-title">生长延时摄影放映台</h3>
+            </div>
+            <a class="mech-btn small hidden" id="btnDownloadGif" href="#" download>导出 GIF 文件</a>
+          </div>
+          <div class="gif-preview-box" id="gifPreviewBox">
+            <div class="empty-note">点击右上方「一键合成生长 GIF」，将时间轴水印抽帧合成为循环延时动画</div>
+          </div>
+          <div class="gif-meta-strip hidden" id="gifMetaStrip"></div>
+
+          <div class="sub-divider">历史合成胶卷档案</div>
+          <div class="past-gifs-list" id="pastGifsList"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">CONTACT SHEET // WATERMARKED FRAMES</span>
+              <h3 class="panel-title">温湿度水印原帧印样墙 <span class="mono-pill" id="framesTotalPill">0 帧</span></h3>
+            </div>
+          </div>
+          <div class="frames-grid" id="framesGrid"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- TAB 03：生长手账周报 (AI Weekly Reports)                           -->
+    <!-- ================================================================== -->
+    <main class="tab-panel" id="tab-reports">
+      <section class="panel toolbar-panel">
+        <div>
+          <span class="serial-tag">HERBARIUM JOURNAL // WEEKLY DIGEST</span>
+          <h2 class="panel-title">生态生长手账周报与养护档案 · 高安迪</h2>
+        </div>
+        <div class="toolbar-controls">
+          <button class="stamp-cta" id="btnGenReport">生成最新生长周报</button>
+          <a class="mech-btn" href="/api/export/report_md" target="_blank">导出周报 (.MD)</a>
+          <a class="mech-btn" href="/api/export/csv" target="_blank">导出时序 (.CSV)</a>
+        </div>
+      </section>
+
+      <section id="reportSheet" class="panel journal-sheet">
+        <div class="empty-note">点击「生成最新生长周报」，自动汇总监测周期内的温湿度统计、风险诊断、养护计划与伙伴手写寄语。</div>
+      </section>
+
+      <section class="two-col-equal">
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">VOICE ARCHIVE</span>
+              <h3 class="panel-title">第一人称对话记忆流</h3>
+            </div>
+          </div>
+          <div class="archive-scroll" id="dialogueFeed"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">CARE AUDIT TRAIL</span>
+              <h3 class="panel-title">养护拨键操作审计记录</h3>
+            </div>
+          </div>
+          <div class="archive-scroll" id="careLogList"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- TAB 04：硬件链路与 VLM 控制台 (Devices & Config)                   -->
+    <!-- ================================================================== -->
+    <main class="tab-panel" id="tab-devices">
+      <section class="two-col-equal">
+        <!-- 海康威视 ISAPI 控制台 -->
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">PERCEPTION NODE #01 // HIKVISION ISAPI</span>
+              <h2 class="panel-title">海康网络摄像机双向硬件控制台</h2>
+            </div>
+            <span class="mono-pill" id="devCamBadge">检测中</span>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-kv"><span>设备型号</span><strong id="devModel">--</strong></div>
+            <div class="spec-kv"><span>网络地址</span><strong>192.168.1.64 : 80 / 554</strong></div>
+            <div class="spec-kv"><span>物理 MAC</span><strong id="devMac">--</strong></div>
+            <div class="spec-kv"><span>固件 / 编码</span><strong id="devFw">--</strong></div>
+            <div class="spec-kv"><span>ARM CPU 负载</span><strong id="devCpu">--%</strong></div>
+            <div class="spec-kv"><span>DDR 内存</span><strong id="devMem">--</strong></div>
+            <div class="spec-kv"><span>连续运行</span><strong id="devUptime">--</strong></div>
+            <div class="spec-kv"><span>ISAPI 延迟</span><strong id="devRtt">-- ms</strong></div>
+          </div>
+
+          <div class="sub-divider">ISAPI 光学画质寄存器写入</div>
+          <div class="fader-group">
+            <label><span>BRIGHTNESS · 画面亮度</span><strong id="valBright">50</strong></label>
+            <input type="range" id="rngBright" min="10" max="95" value="50" />
+          </div>
+          <div class="fader-group">
+            <label><span>CONTRAST · 画面对比度</span><strong id="valContrast">50</strong></label>
+            <input type="range" id="rngContrast" min="10" max="95" value="50" />
+          </div>
+          <div class="fader-group">
+            <label><span>SATURATION · 色彩饱和度</span><strong id="valSat">50</strong></label>
+            <input type="range" id="rngSat" min="10" max="95" value="50" />
+          </div>
+
+          <div class="hw-btn-row">
+            <button class="stamp-cta small" id="btnApplyColor">写入摄像机</button>
+            <button class="mech-btn small" id="btnSyncTime">同步设备时钟</button>
+            <button class="mech-btn small" data-ircut="day">IR 日间</button>
+            <button class="mech-btn small" data-ircut="night">IR 红外</button>
+            <button class="mech-btn small" data-ircut="auto">IR 自动</button>
+          </div>
+          <div class="hw-btn-row" style="margin-top:12px;">
+            <label class="switch-check">
+              <input type="checkbox" id="chkDemoVideo" />
+              <span>切换至离线演示画布（无摄像头环境测试模式）</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- 建大仁科网关 + VLM 配置 -->
+        <article class="panel">
+          <div class="panel-bar">
+            <div class="bar-left">
+              <span class="serial-tag">PERCEPTION NODE #02 &amp; COGNITION ENGINE</span>
+              <h2 class="panel-title">建大仁科 TCP:2404 网关与多模态 VLM 配置</h2>
+            </div>
+            <span class="mono-pill cobalt" id="devRenkeBadge">TCP 2404 监听中</span>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-kv"><span>变送器型号</span><strong>建大仁科 RS-WS-ETH-6</strong></div>
+            <div class="spec-kv"><span>终端地址</span><strong id="renkeAddr">10089553</strong></div>
+            <div class="spec-kv"><span>实时硬件读数</span><strong id="renkeLiveVal">等待传感器上报...</strong></div>
+            <div class="spec-kv"><span>最新协议报文</span><strong id="renkeFrameType">监听 TCP:2404</strong></div>
+            <div class="spec-kv"><span>当前接入模式</span><strong id="renkeOnline">单网口基线融合</strong></div>
+            <div class="spec-kv"><span>累计数据帧 / 最近上报</span><strong id="renkePkts">0 帧</strong></div>
+            <div class="spec-kv"><span>实验校准基线</span><strong id="renkeBase">26.10℃ / 31.50%RH</strong></div>
+            <div class="spec-kv"><span>通信协议栈</span><strong id="renkeProto">建大仁科 TCP 2.0 (2404)</strong></div>
+          </div>
+          <div class="hw-btn-row" style="margin-top:10px;">
+            <button class="mech-btn small" id="btnUseLiveSensor" type="button">同步实时传感器读数</button>
+            <span class="mono-sm" id="renkeLiveModeHint">硬件接入后自动切换实时物理传感</span>
+          </div>
+
+          <div class="sub-divider">多模态视觉大模型（VLM）双擎接口</div>
+          <p class="field-hint">默认运行零配置本地多模态融合引擎（OpenCV 视觉特征 + VPD 生理模型）；配置兼容 OpenAI 的视觉大模型 Key 后自动切换云端看图诊断。</p>
+          <div class="form-grid">
+            <label class="switch-check" style="grid-column:1/-1;">
+              <input type="checkbox" id="chkVlmEnable" />
+              <span>启用云端多模态视觉大模型（Qwen-VL / GLM-4V / GPT-4o）</span>
+            </label>
+            <div class="field-box">
+              <label>API BASE URL</label>
+              <input type="text" id="inpVlmUrl" value="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+            </div>
+            <div class="field-box">
+              <label>MODEL ID</label>
+              <input type="text" id="inpVlmModel" value="qwen-vl-max" />
+            </div>
+            <div class="field-box" style="grid-column:1/-1;">
+              <label>API KEY（留空则自动保持本地推理）</label>
+              <input type="password" id="inpVlmKey" placeholder="sk-..." />
+            </div>
+          </div>
+          <div class="hw-btn-row" style="margin-top:14px;">
+            <button class="stamp-cta small" id="btnSaveVlm">保存引擎配置</button>
+            <span class="mono-sm" id="lblEngineUsed">当前：本地多模态融合引擎</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- 底部博物铭牌页脚（姓名标识 #6） -->
+    <footer class="instrument-footer">
+      <span>植语 · ECOBUDDY // DESKTOP MICRO-ECOLOGY SYSTEM</span>
+      <span>设计制作：<strong>高安迪</strong> · 班级 <strong>2025215112</strong> · 学号 <strong>2025213502</strong></span>
+      <span>BUPT · 物联网技术导论综合实验</span>
+    </footer>
+  </div>
+
+  <!-- 原帧大图灯箱 -->
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose">ESC ✕</button>
+      <img id="lightboxImg" src="" alt="放大预览" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <!-- 添加自定义植物 / 小动物登记卡片弹窗 -->
+  <div class="modal-backdrop hidden" id="customSpeciesModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <span class="serial-tag">SPECIMEN REGISTRY // CUSTOM COMPANION</span>
+          <h3 class="panel-title" id="customModalTitle">登记自定义植物或小动物</h3>
+        </div>
+        <button class="mech-btn small" type="button" id="btnCloseSpeciesModal">关闭 ✕</button>
+      </div>
+
+      <form id="customSpeciesForm" class="modal-form">
+        <!-- 类别切换：植物 vs 小动物 -->
+        <div class="type-toggle-row">
+          <span class="field-lbl-inline">物种类别</span>
+          <div class="type-toggle" id="spTypeToggle">
+            <button type="button" class="type-btn active" data-ecotype="plant">植物 · 盆栽花卉</button>
+            <button type="button" class="type-btn" data-ecotype="pet">小动物 · 桌面萌宠</button>
+          </div>
+        </div>
+
+        <!-- 实时 Q 版形象智能匹配预览条 -->
+        <div class="modal-preview-strip">
+          <div class="modal-preview-frame" id="modalMascotPreview"></div>
+          <div class="modal-preview-meta">
+            <span class="serial-tag">LIVE Q-VERSION MATCH // 按名称自动生成</span>
+            <strong id="modalMatchTitle">输入植物或小动物名称，自动匹配专属 Q 版形象</strong>
+            <div class="modal-preview-sub" id="modalMatchHint">支持绿萝、龟背竹、仙人掌、多肉、向日葵、玫瑰、郁金香、蝴蝶兰、竹、芦荟、草莓、盆景、碗莲、苔藓及猫狗兔仓鼠鹦鹉等，未收录名称也会生成独一无二的专属 Q 版！</div>
+            <div class="modal-preview-actions">
+              <span class="mono-pill" id="modalMatchPill">自动匹配模式</span>
+              <button type="button" class="mech-btn small" id="btnCycleVariant">换一版造型</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 一键速填常用模板 -->
+        <div class="preset-block">
+          <span class="field-lbl-inline">快速套用常见物种（也可直接输入任意名称自动匹配 Q 版画风）</span>
+          <div class="preset-chips" id="spPresetChips"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-box">
+            <label>伙伴名称 / 昵称 *</label>
+            <input type="text" id="inpSpName" required maxlength="28" placeholder="例如：仙人掌 · 刺球 / 向日葵 · 阳阳" />
+          </div>
+          <div class="field-box">
+            <label>学名或品种说明（选填）</label>
+            <input type="text" id="inpSpLatin" maxlength="48" placeholder="例如：Cactaceae / Helianthus annuus" />
+          </div>
+          <div class="field-box">
+            <label>分类标签（选填）</label>
+            <input type="text" id="inpSpTag" maxlength="24" placeholder="例如：桌面多肉绿植" />
+          </div>
+          <div class="field-box">
+            <label>Q 版插画模式（默认按名称自动匹配）</label>
+            <select id="selSpTheme" class="field-select" style="width:100%;"></select>
+          </div>
+        </div>
+
+        <div class="sub-divider">适宜微气候阈值（自动接入 VPD 评分与 AI 主动提醒）</div>
+        <div class="range-grid">
+          <div class="field-box">
+            <label>适宜温度范围 (°C)</label>
+            <div class="range-pair">
+              <input type="number" id="inpSpTmin" step="0.5" min="0" max="40" value="18" required />
+              <span>~</span>
+              <input type="number" id="inpSpTmax" step="0.5" min="2" max="45" value="28" required />
+            </div>
+          </div>
+          <div class="field-box">
+            <label>适宜湿度范围 (%RH)</label>
+            <div class="range-pair">
+              <input type="number" id="inpSpHmin" step="1" min="5" max="90" value="45" required />
+              <span>~</span>
+              <input type="number" id="inpSpHmax" step="1" min="10" max="98" value="75" required />
+            </div>
+          </div>
+          <div class="field-box">
+            <label>适宜光照范围 (Lux)</label>
+            <div class="range-pair">
+              <input type="number" id="inpSpLmin" step="10" min="10" max="5000" value="250" required />
+              <span>~</span>
+              <input type="number" id="inpSpLmax" step="10" min="50" max="10000" value="1500" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-box" style="margin-top:10px;">
+          <label>专属养护贴士（选填）</label>
+          <input type="text" id="inpSpTip" maxlength="160" placeholder="例如：喜光照通风，浇水遵循见干见湿原则，忌积水。" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="mech-btn small hidden" id="btnRestoreDefaults" style="margin-right:auto;">恢复默认标本</button>
+          <button type="button" class="mech-btn" id="btnCancelSpeciesModal">取消</button>
+          <button type="submit" class="stamp-cta" id="btnSubmitSpecies">保存并切换至该伙伴</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 删除标本确认弹窗（兼容所有浏览器与内嵌预览页） -->
+  <div class="modal-backdrop hidden" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <span class="serial-tag">SPECIMEN MANAGEMENT // REMOVE ENTRY</span>
+          <h3 class="panel-title" id="deleteModalTitle">确认删除观测标本</h3>
+        </div>
+        <button class="mech-btn small" type="button" id="btnCloseDeleteModal">关闭 ✕</button>
+      </div>
+      <p class="confirm-body" id="deleteConfirmText">确定删除该标本吗？</p>
+      <div class="modal-actions">
+        <button type="button" class="mech-btn" id="btnCancelDelete">取消</button>
+        <button type="button" class="stamp-cta" id="btnConfirmDelete">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/q_mascots.js?v=20261207d"></script>
+  <script src="/app.js?v=20261207d"></script>
+</body>
+</html>
